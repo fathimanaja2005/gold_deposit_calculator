@@ -1,0 +1,11 @@
+{
+    "name": "Gold Deposit Calculator",
+    "short_name": "GoldCalc",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0D3B2E",
+    "theme_color": "#D4AF37",
+    "description": "Gold Deposit Calculator - Ponkudam Gold & Diamond",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false
+}
