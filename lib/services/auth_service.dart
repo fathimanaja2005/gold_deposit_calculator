@@ -1,15 +1,16 @@
 import '../models/user_model.dart';
 
 class AuthService {
-  // Hardcoded users for Phase 1
+  // Passwords are injected at build time and never stored in the repo:
+  // flutter build apk --dart-define=MANAGER_PASSWORD=xxx --dart-define=SALES_PASSWORD=yyy
   static final Map<String, Map<String, String>> _users = {
     'manager': {
-      'password': 'manager123',
+      'password': const String.fromEnvironment('MANAGER_PASSWORD'),
       'displayName': 'Manager',
       'role': 'manager',
     },
     'sales': {
-      'password': 'sales123',
+      'password': const String.fromEnvironment('SALES_PASSWORD'),
       'displayName': 'Salesman',
       'role': 'salesman',
     },
@@ -23,6 +24,7 @@ class AuthService {
 
     final userRecord = _users[username.toLowerCase().trim()];
     if (userRecord == null) return null;
+    if (password.isEmpty) return null; // reject empty passwords
 
     if (userRecord['password'] != password) return null;
 
